@@ -23,8 +23,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0a1e; col
 #front::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10, 8, 34, .55), rgba(10, 8, 34, .82)); }
 #front > * { position: relative; }
 #front.gone { opacity: 0; pointer-events: none; }
-#logo { width: min(74vw, 104vh, 860px); height: auto; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55)); }
-#work { height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+#logo { width: auto; height: auto; max-width: min(74vw, 860px); max-height: calc(92vh - 130px); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55)); }
+#work { height: 78px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
 #bar { width: min(62vw, 440px); height: 14px; border-radius: 9px; background: rgba(8, 6, 26, .75); border: 2px solid #fdf3dc; overflow: hidden; }
 #bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(#ffd77a, #ff9d3b); transition: width .25s; }
 #say { margin: 0; text-align: center; text-shadow: 0 2px 4px #000; max-width: 90vw; }
@@ -60,6 +60,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0a1e; col
     if (Z.begun) return; Z.begun = true; Z.ctx?.resume?.(); front.classList.add('gone'); setTimeout(() => { front.style.display = 'none'; }, 500); $('canvas').focus();
   }
   $('go').onclick = begin;
+  addEventListener('keydown', e => { // the engine takes the keyboard while loading, so the button alone never hears of it
+    if (Z.begun || !front.classList.contains('ready') || !['Enter', 'NumpadEnter', 'Space'].includes(e.code)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) begin();
+  }, true);
   Z.code = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
   Z.forget = () => history.replaceState(null, '', location.pathname + location.search);
   Z.remember = c => history.replaceState(null, '', location.pathname + location.search + '#' + c);
