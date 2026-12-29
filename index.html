@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zombies R Us</title>
-<meta name="description" content="A family reunion went wrong. Get your relatives out before the zombies do. A game for one to four cousins, right in the browser.">
+<meta name="description" content="Rescue eight relatives across nine stages at Lake Juniper. A co-op zombie adventure for one to four cousins, right in the browser.">
 <meta name="theme-color" content="#141033">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zombies R Us">
@@ -34,6 +34,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0a1e; col
 #front.ready #go { display: block; }
 #front.ready #bar, #front.ready #say { display: none; }
 #front.stuck #bar { display: none; }
+@media (min-aspect-ratio: 4/3) and (min-width: 800px) {
+  #front { box-sizing: border-box; padding-right: 64vw; background-size: 100% auto; background-repeat: no-repeat; }
+  #front::before { background: linear-gradient(90deg, rgba(13, 7, 34, .74), rgba(13, 7, 34, .42) 29%, transparent 45%); }
+  #logo { max-width: 32vw; max-height: min(50vh, 28vw); }
+  #bar { width: min(26vw, 380px); }
+  #say { max-width: 30vw; }
+}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -49,7 +56,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0a1e; col
 <script>
 'use strict';
 (() => {
-  const V = '2.0.0-08a09cff', $ = id => document.getElementById(id), front = $('front'), say = $('say'), fill = $('bar').firstChild;
+  const V = '2.1.0-ee37006c', $ = id => document.getElementById(id), front = $('front'), say = $('say'), fill = $('bar').firstChild;
   const Z = window.ZRU = { version: V, begun: false, playing: false, hidden: false, ctx: null, songFailed: false };
 
   // ---- talking to the player -------------------------------------------------
@@ -145,10 +152,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0a1e; col
   }
 })();
 </script>
-<script src="index.js?v=2.0.0-08a09cff"></script>
+<script src="index.js?v=2.1.0-ee37006c"></script>
 <script>
 (() => {
-  const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":36726200,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}; const Z = window.ZRU; Z.auto = GODOT_CONFIG.args.length > 0;
+  const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":43062144,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}; const Z = window.ZRU; Z.auto = GODOT_CONFIG.args.length > 0;
   if (!document.createElement('canvas').getContext('webgl2')) return Z.stuck('This browser cannot draw the game. Please try a current Chrome, Edge, Firefox or Safari on a computer.');
   const missing = Engine.getMissingFeatures({ threads: false }); if (missing.length) return Z.stuck('This browser is missing something the game needs: ' + missing.join(', '));
   const engine = new Engine(GODOT_CONFIG);

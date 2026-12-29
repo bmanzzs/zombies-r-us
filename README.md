@@ -2,7 +2,7 @@
 
 A family reunion at Lake Juniper went wrong. Get your eight relatives out before the zombies do.
 
-A game for one to four cousins, each on a computer of their own.
+A game for one to four cousins, each on a computer of their own. Race through nine stages, including the floating night market, Juniper Downs and a giant pinball table.
 
 **Play: https://bmanzzs.github.io/zombies-r-us/**
 
